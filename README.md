@@ -16,6 +16,9 @@ _These projects were built with AI assistance._
 
 FastAPI, Django, Django REST Framework, Celery, SQLAlchemy, PostgreSQL, MySQL, Redis. [Show only these projects](https://github.com/VirkUsman?tab=repositories&language=python)
 
+- [feature-store](https://github.com/VirkUsman/feature-store): ML feature serving where historical joins never leak a value from after the training timestamp, with an online Redis store and measured p99 latency
+- [doc-chunker](https://github.com/VirkUsman/doc-chunker): layout-aware document chunking on pgvector that lifted recall@5 from 0.67 to 0.94 over fixed-size chunks on a labelled query set
+- [chaos-proxy](https://github.com/VirkUsman/chaos-proxy): an asyncio HTTP and TCP proxy that injects latency, drops and resets, with every fault rate checked statistically in its tests
 - [payout-runs](https://github.com/VirkUsman/payout-runs): seller payouts that pay once, even when a worker is killed mid transfer
 - [shop-django](https://github.com/VirkUsman/shop-django): a shop checkout where 16 buyers racing for 5 units produce exactly 5 orders, with expired holds released by Celery
 - [trace-lab](https://github.com/VirkUsman/trace-lab): a service with traces, metrics, a dashboard and burn-rate alerts that are tested against each other
@@ -27,8 +30,12 @@ FastAPI, Django, Django REST Framework, Celery, SQLAlchemy, PostgreSQL, MySQL, R
 
 ## Go
 
-PostgreSQL with pgx, Redis, RabbitMQ, Protobuf, Kubernetes. [Show only these projects](https://github.com/VirkUsman?tab=repositories&language=go)
+PostgreSQL with pgx, Redis, RabbitMQ, gRPC, Protobuf, Kubernetes. [Show only these projects](https://github.com/VirkUsman?tab=repositories&language=go)
 
+- [raft-kv](https://github.com/VirkUsman/raft-kv): a Raft replicated key-value store, tested through partitions, leader crashes and snapshots with a linearizability checker
+- [wal-engine](https://github.com/VirkUsman/wal-engine): a segmented write-ahead log that recovers from a record torn at every byte offset, with the cost of each fsync policy measured
+- [shard-router](https://github.com/VirkUsman/shard-router): consistent hashing with bounded loads, where adding an eleventh node moves 9% of keys and no node carries more than 1.25 times the average load
+- [tenant-quota](https://github.com/VirkUsman/tenant-quota): per-tenant rate and concurrency quotas over gRPC and Redis Lua scripts, shown not to over-grant under parallel clients
 - [outbox](https://github.com/VirkUsman/outbox): a database write and its published message that cannot disagree
 - [edge-grpc](https://github.com/VirkUsman/edge-grpc): a gRPC price feed with streaming in both directions, deadlines, interceptors and a shutdown that drains open streams
 - [push-fanout](https://github.com/VirkUsman/push-fanout): one price drop to 40,000 devices, one notification per person
@@ -57,8 +64,10 @@ React, Next.js, Redux, Vue, Vite, Tailwind CSS, React Native. [Show only these p
 
 ## Node.js and TypeScript back end
 
-Express, MongoDB, GraphQL, Elasticsearch, PostgreSQL, Redis, BullMQ. [Show only these projects](https://github.com/VirkUsman?tab=repositories&q=nodejs)
+Express, NestJS, MongoDB, GraphQL, Elasticsearch, PostgreSQL, Redis, BullMQ. [Show only these projects](https://github.com/VirkUsman?tab=repositories&q=nodejs)
 
+- [workflow-studio](https://github.com/VirkUsman/workflow-studio): a DAG workflow engine in Next.js with a visual editor, retries with backoff, and a dead-letter list you can inspect and requeue
+- [feature-flags](https://github.com/VirkUsman/feature-flags): percentage rollouts where raising 10% to 20% only adds users, evaluated locally in the SDK at a p99 under one microsecond
 - [fleet-logs](https://github.com/VirkUsman/fleet-logs): a maintenance records API for many fleet companies, where no company can read another's data
 - [order-stream](https://github.com/VirkUsman/order-stream): orders over Kafka where a duplicate delivery is ignored, a poison message goes to a dead-letter topic and a crash resumes cleanly
 - [search-desk](https://github.com/VirkUsman/search-desk): product search on Elasticsearch with a hand-judged query set that fails the build if relevance drops
@@ -70,6 +79,7 @@ Express, MongoDB, GraphQL, Elasticsearch, PostgreSQL, Redis, BullMQ. [Show only 
 
 Spring Boot, Ktor, JPA, Flyway, MySQL, PostgreSQL, Testcontainers. [Java projects](https://github.com/VirkUsman?tab=repositories&language=java) · [Kotlin projects](https://github.com/VirkUsman?tab=repositories&language=kotlin)
 
+- [settlement-engine](https://github.com/VirkUsman/settlement-engine): double-entry clearing and batch settlement where concurrent transfers keep every account balanced and a replayed idempotency key returns the stored result
 - [quote-service](https://github.com/VirkUsman/quote-service): freight quotes with versioned rate tables, where sixteen simultaneous accepts produce exactly one
 - [invoice-kt](https://github.com/VirkUsman/invoice-kt): invoicing in Kotlin and Ktor, where two payments racing on one invoice can never overpay it
 
@@ -77,12 +87,14 @@ Spring Boot, Ktor, JPA, Flyway, MySQL, PostgreSQL, Testcontainers. [Java project
 
 Airflow, dbt, PySpark, DuckDB, Parquet. [Show only these projects](https://github.com/VirkUsman?tab=repositories&q=data-engineering)
 
+- [cdc-lakehouse](https://github.com/VirkUsman/cdc-lakehouse): change events into Parquet and incremental dbt models, where out-of-order and duplicate events still give the right current state
 - [trip-warehouse](https://github.com/VirkUsman/trip-warehouse): a batch trip pipeline where every injected bad row and duplicate is caught and counted, from PySpark through dbt tests
 
 ## Infrastructure
 
 Terraform, Pulumi, Ansible, AWS, Azure, Google Cloud, Bicep, Helm, Kubernetes, Prometheus, Grafana, OpenTelemetry. [Show only these projects](https://github.com/VirkUsman?tab=repositories&q=terraform)
 
+- [eks-blueprint](https://github.com/VirkUsman/eks-blueprint): Terraform modules for EKS with Karpenter, IRSA and a three-zone VPC, checked with tflint and native terraform test suites
 - [stack-forge](https://github.com/VirkUsman/stack-forge): Terraform modules for a small AWS service, tested with mock providers and a plan checker
 - [chart-kit](https://github.com/VirkUsman/chart-kit): a Helm chart that installs, upgrades and rolls back on a real kind cluster, with a values schema that refuses bad settings
 - [az-pipeline](https://github.com/VirkUsman/az-pipeline): invoice intake on Azure Functions, where each upload is processed once and failures land in a poison queue, tested against Azurite
