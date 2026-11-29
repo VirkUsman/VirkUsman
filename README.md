@@ -4,11 +4,9 @@
 
 I build software end to end: backend services, web and mobile clients, data models, and the deployment and monitoring around them. I have 7+ years of experience, and this profile keeps growing as I add projects across more of that work.
 
-Each project says what it covers and where it stops. Together they carry more than 2,300 automated tests, and the ones that need a database or a queue run against the real service.
+Each project says what it covers and where it stops. Together they carry more than 2,800 automated tests, and the ones that need a database or a queue run against the real service.
 
 I work in **Python, Go, TypeScript** (React and Node.js), **Java** and **Kotlin**. Projects are grouped by language below.
-
-_These projects were built with AI assistance._
 
 **Jump to:** [Python](#python) · [Go](#go) · [React and front end](#react-and-front-end) · [Node.js and TypeScript back end](#nodejs-and-typescript-back-end) · [Java and Kotlin](#java-and-kotlin) · [Data](#data) · [Infrastructure](#infrastructure)
 
@@ -16,6 +14,7 @@ _These projects were built with AI assistance._
 
 FastAPI, Django, Django REST Framework, Celery, SQLAlchemy, PostgreSQL, MySQL, Redis. [Show only these projects](https://github.com/VirkUsman?tab=repositories&language=python)
 
+- [stream-dedup](https://github.com/VirkUsman/stream-dedup): event deduplication and sequence gap detection on Redpanda with Redis Lua windows, where a worker killed mid batch neither loses nor repeats an event
 - [feature-store](https://github.com/VirkUsman/feature-store): ML feature serving where historical joins never leak a value from after the training timestamp, with an online Redis store and measured p99 latency
 - [doc-chunker](https://github.com/VirkUsman/doc-chunker): layout-aware document chunking on pgvector that lifted recall@5 from 0.67 to 0.94 over fixed-size chunks on a labelled query set
 - [chaos-proxy](https://github.com/VirkUsman/chaos-proxy): an asyncio HTTP and TCP proxy that injects latency, drops and resets, with every fault rate checked statistically in its tests
@@ -32,6 +31,9 @@ FastAPI, Django, Django REST Framework, Celery, SQLAlchemy, PostgreSQL, MySQL, R
 
 PostgreSQL with pgx, Redis, RabbitMQ, gRPC, Protobuf, Kubernetes. [Show only these projects](https://github.com/VirkUsman?tab=repositories&language=go)
 
+- [cron-scheduler](https://github.com/VirkUsman/cron-scheduler): a distributed cron scheduler on Postgres and Redis leases, where a fencing token rejects a stale worker and a full tick at 10,000 jobs went from 522 ms to 378 ms
+- [gossip-membership](https://github.com/VirkUsman/gossip-membership): SWIM membership and failure detection with ping-req probes and suspicion timers, with convergence measured at 10, 50 and 100 simulated nodes under packet loss and partitions
+- [canary-gate](https://github.com/VirkUsman/canary-gate): a canary controller on client-go that promotes, pauses or rolls back from multi-window burn rates and p99 latency, and never promotes on stale or missing metrics
 - [raft-kv](https://github.com/VirkUsman/raft-kv): a Raft replicated key-value store, tested through partitions, leader crashes and snapshots with a linearizability checker
 - [wal-engine](https://github.com/VirkUsman/wal-engine): a segmented write-ahead log that recovers from a record torn at every byte offset, with the cost of each fsync policy measured
 - [shard-router](https://github.com/VirkUsman/shard-router): consistent hashing with bounded loads, where adding an eleventh node moves 9% of keys and no node carries more than 1.25 times the average load
@@ -66,6 +68,7 @@ React, Next.js, Redux, Vue, Vite, Tailwind CSS, React Native. [Show only these p
 
 Express, NestJS, MongoDB, GraphQL, Elasticsearch, PostgreSQL, Redis, BullMQ. [Show only these projects](https://github.com/VirkUsman?tab=repositories&q=nodejs)
 
+- [checkout-guard](https://github.com/VirkUsman/checkout-guard): a NestJS checkout where 80 buyers racing for 20 units buy exactly 20 under both row locks and optimistic versions, with signed webhooks retried into a replayable dead-letter queue
 - [workflow-studio](https://github.com/VirkUsman/workflow-studio): a DAG workflow engine in Next.js with a visual editor, retries with backoff, and a dead-letter list you can inspect and requeue
 - [feature-flags](https://github.com/VirkUsman/feature-flags): percentage rollouts where raising 10% to 20% only adds users, evaluated locally in the SDK at a p99 under one microsecond
 - [fleet-logs](https://github.com/VirkUsman/fleet-logs): a maintenance records API for many fleet companies, where no company can read another's data
@@ -79,6 +82,7 @@ Express, NestJS, MongoDB, GraphQL, Elasticsearch, PostgreSQL, Redis, BullMQ. [Sh
 
 Spring Boot, Ktor, JPA, Flyway, MySQL, PostgreSQL, Testcontainers. [Java projects](https://github.com/VirkUsman?tab=repositories&language=java) · [Kotlin projects](https://github.com/VirkUsman?tab=repositories&language=kotlin)
 
+- [escrow-kt](https://github.com/VirkUsman/escrow-kt): milestone escrow on a double-entry ledger in Kotlin and Ktor, with partial releases, dispute holds and two settlement sweepers that never pay twice
 - [settlement-engine](https://github.com/VirkUsman/settlement-engine): double-entry clearing and batch settlement where concurrent transfers keep every account balanced and a replayed idempotency key returns the stored result
 - [quote-service](https://github.com/VirkUsman/quote-service): freight quotes with versioned rate tables, where sixteen simultaneous accepts produce exactly one
 - [invoice-kt](https://github.com/VirkUsman/invoice-kt): invoicing in Kotlin and Ktor, where two payments racing on one invoice can never overpay it
